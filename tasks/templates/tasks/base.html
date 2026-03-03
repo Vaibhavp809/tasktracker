@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TaskTrack</title>
+<style>
+body { font-family: Arial; background:#f4f6f9; margin:0; }
+nav { background:#111827; padding:15px; }
+nav a { color:white; margin-right:15px; text-decoration:none; }
+.container { max-width:900px; margin:40px auto; }
+.card { background:white; padding:20px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); margin-bottom:20px; }
+button { padding:8px 12px; background:#111827; color:white; border:none; border-radius:5px; }
+input, select, textarea { width:100%; padding:8px; margin-bottom:10px; border:1px solid #ddd; border-radius:5px; }
+</style>
+</head>
+<body>
+<nav>
+<a href="/">Dashboard</a>
+<a href="/tasks/">Tasks</a>
+<a href="/tasks/add/">Add Task</a>
+<form method="POST" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="logout-btn">Logout</button>
+</form>
+</nav>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>

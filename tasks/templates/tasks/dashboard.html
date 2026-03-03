@@ -1,0 +1,9 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="card">
+<p>Total Tasks: {{ total }}</p>
+<p>Completed: {{ completed }}</p>
+<p>Pending: {{ pending }}</p>
+</div>
+{% endblock %}
